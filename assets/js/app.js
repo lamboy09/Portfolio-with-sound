@@ -136,7 +136,7 @@ function hydrate() {
    Node model and details
    -------------------------------------------------------------------------- */
 
-const WIRE_BY_ART = { todo: 'tetra', collage: 'octa', hands: 'icosa' };
+const WIRE_BY_ART = { todo: 'tetra', collage: 'octa', hands: 'icosa', stego: 'dodeca' };
 
 function buildModel() {
   const owner = CFG.owner;
@@ -186,7 +186,7 @@ function buildModel() {
     ...CFG.projects.map((p, i) => ({
       a: 'work',
       b: p.id,
-      bend: i === 0 ? 0.085 : i === 1 ? 0.055 : -0.075
+      bend: [0.055, -0.075, 0.085, -0.06][i % 4]
     }))
   ];
 
@@ -250,7 +250,7 @@ function nodeInfo(id) {
       tags: [],
       images: [],
       art: null,
-      more: "I'm a student and web developer. Every light in this constellation is something I've built: a photo collage, a to-do list and a hand-gesture game. Three projects, three sparks — and this is only the beginning.",
+      more: "I'm a student and web developer. Every light in this constellation is something I've built: a photo collage, a hand-gesture arcade, a to-do list and an image steganography tool. Four projects, four sparks — and this is only the beginning.",
       actions: [
         { label: 'See my work', goto: 'work', solid: true },
         { label: 'Email me', href: mailto(), line: true }
@@ -377,6 +377,9 @@ function renderDetail(id, mode = 'panel') {
   if (mode === 'explore') {
     // The overlay gives every light one job: fly there.
     let actions = `<button class="pill pill-solid" type="button" data-fly="${esc(info.id)}">Fly to it <span aria-hidden="true">→</span></button>`;
+    if (info.kind === 'project' && info.link) {
+      actions += `<a class="pill pill-line" href="${esc(info.link)}" target="_blank" rel="noopener noreferrer">Open project <span aria-hidden="true">↗</span></a>`;
+    }
     if (info.kind === 'core' || info.kind === 'you') {
       actions += `<a class="pill pill-line" href="${esc(mailto())}">Email me</a>`;
     }

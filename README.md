@@ -8,7 +8,7 @@ Built from scratch as a static site — **no AI assistant, no chat, no backend, 
 
 - **Gate** — galaxy particle scene with “Step inside, sound on” and “Skip intro”.
 - **Intro film (~28s)** — your recorded voice + captions + low-fi ambient music. The particles morph from a galaxy into your portrait, into three project sparks, then a to-do list, a photo collage and a hand-games hand.
-- **Constellation** — Sri Mokshith Sai, Work, To-Do List, Event Collage, Hand Games, Websites and Apps and You (the blue star).
+- **Constellation** — Sri Mokshith Sai, Work, Kaushalya Darshini, Hand Games, To-Do List, Image Steganography, Websites and Apps and You (the blue star).
 - **Project panels** — click any light or label: the camera flies to that star and opens its panel (bottom sheet on phones).
 - **Explore** — a simplified index of every light.
 - **Polish** — progress dots, Replay intro, sound toggle, drag to turn the map, wheel zoom, keyboard/Escape, reduced-motion support and a no-WebGL fallback.
@@ -58,7 +58,7 @@ Open `content.js` in the root. Everything visible is there:
 - `intro` — audio paths, volumes, captions and their start/end times.
 - `hubs` — the Work and Websites and Apps panels.
 - `you` — the blue You star panel.
-- `projects` — the three project lights. Each has:
+- `projects` — the project lights. Each has:
   - `id` — keep this the same when editing.
   - `label`, `title`, `eyebrow` (e.g. Web app / Website / Browser game)
   - `tagline` — the big line in the panel.
@@ -66,8 +66,8 @@ Open `content.js` in the root. Everything visible is there:
   - `status` — currently “Built”.
   - `note` — the small line above the button (currently “Full case study coming soon”).
   - `tags` — chips in the panel.
-  - `art` — fallback line-art: `todo`, `collage` or `hands`.
-  - `images` — add real screenshots/photos here and the line-art is replaced automatically:
+  - `art` — fallback line-art: `todo`, `collage`, `hands` or `stego`.
+  - `images` — real screenshots/photos; the line-art is replaced automatically when this is non-empty:
     ```js
     images: [
       { src: "assets/img/projects/todo-cover.jpg", alt: "To-Do List home screen" },
@@ -79,7 +79,7 @@ Open `content.js` in the root. Everything visible is there:
   - `pos` — where the light sits in the constellation (desktop and mobile x, y, z). Keep values small: the desktop map spans roughly x −7.5 to 5, y −2.6 to 4.3.
 - `positions` — placement of the fixed lights (Sri, Work, Websites and Apps, You).
 
-Until you send the final project details, the copy is intentionally light: the project panels show working titles, short descriptions based on what you told me, a “Full case study coming soon” note and generated line-art covers.
+All four projects are live and include real screenshots in `assets/img/projects/`, descriptions, tags and links. Each project panel has an “Open project ↗” button, and the Explore overlay includes the same direct link.
 
 ### 2. Replace the intro voice — `assets/audio/voice.wav`
 
@@ -145,6 +145,7 @@ assets/
   audio/lofi-ambient.mp3 generated ambient loop
   img/portrait.png       cut-out used for the particle portrait
   img/portrait-poster.jpg
+  img/projects/           screenshots for Kaushalya Darshini, Hand Games, To-Do List and Image Steganography
   img/og.jpg             social share image
   img/favicon.svg
 ```

@@ -790,6 +790,34 @@ export function projectArt(kind) {
       </g>
     </svg>`;
   }
+  if (kind === 'stego') {
+    return `<svg viewBox="0 0 420 250" role="img" aria-label="Image steganography line illustration">
+      <g transform="translate(210 125)">
+        <rect x="-126" y="-82" width="190" height="150" rx="16" ${base} fill="rgba(255,255,255,.02)"/>
+        <circle cx="-74" cy="-50" r="10" fill="#6b8cff" fill-opacity=".9"/>
+        <path d="M-110 44l40 -40 29 29 24 -22 36 32" ${base} stroke-opacity=".7"/>
+        <g fill="#6b8cff" fill-opacity=".75">
+          <rect x="-18" y="-64" width="7" height="7" rx="1.5"/>
+          <rect x="-4" y="-50" width="7" height="7" rx="1.5" opacity=".6"/>
+          <rect x="-34" y="-42" width="7" height="7" rx="1.5" opacity=".45"/>
+        </g>
+        <g transform="translate(80 18)">
+          <rect x="-44" y="-44" width="88" height="88" rx="18" ${base} fill="rgba(255,255,255,.035)"/>
+          <rect x="-20" y="-12" width="40" height="34" rx="8" ${accent} fill="rgba(107,140,255,.1)"/>
+          <path d="M-11 -12v-8a11 11 0 0 1 22 0v8" ${accent}/>
+          <circle cx="0" cy="5" r="4.5" fill="#6b8cff"/>
+          <path d="M0 9v7" ${accent}/>
+        </g>
+        <g stroke="#f4f4f5" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+          <path d="M-142 -96v10M-147 -91h10"/>
+          <path d="M112 -100v8M108 -96h8"/>
+        </g>
+        <g fill="#c9d5ff" fill-opacity=".55">
+          <circle cx="-140" cy="84" r="1.6"/><circle cx="120" cy="94" r="1.4"/><circle cx="146" cy="72" r="1.1"/><circle cx="-122" cy="98" r="1.1"/>
+        </g>
+      </g>
+    </svg>`;
+  }
   // hands
   return `<svg viewBox="0 0 420 250" role="img" aria-label="Hand games line illustration">
     <g transform="translate(210 122)">

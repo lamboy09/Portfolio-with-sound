@@ -1081,8 +1081,8 @@ export class Universe {
       });
     }
 
-    // DOM labels
-    const order = ['sri', 'work', 'websites', 'work-todo', 'work-collage', 'work-hand-games', 'you'];
+    // DOM labels — follow the model order so new projects appear automatically.
+    const order = this.nodes.map((n) => n.id);
     for (const id of order) {
       const n = this.nodeMap.get(id);
       if (!n) continue;

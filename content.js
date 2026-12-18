@@ -52,14 +52,14 @@ window.PORTFOLIO = {
     work: {
       label: "Work",
       title: "Work",
-      words: "Three projects, so far. Each one starts with a spark.",
-      more: "A photo collage, a to-do list and a hand-gesture game. Different ideas, same curiosity. Open any light to step inside."
+      words: "Four projects, so far. Each one starts with a spark.",
+      more: "A photo collage, a hand-gesture arcade, a to-do list and an image steganography tool. Different ideas, same curiosity. Open any light to step inside."
     },
     websites: {
       label: "Websites and Apps",
       title: "Websites and Apps",
       words: "Things you can click, play, and actually use.",
-      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All three projects here live on the web."
+      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All four projects here live on the web."
     }
   },
 
@@ -77,21 +77,6 @@ window.PORTFOLIO = {
    * `art` is the fallback line-art shown until you add `images`.
    */
   projects: [
-    {
-      id: "work-todo",
-      label: "To-Do List",
-      title: "To-Do List",
-      eyebrow: "Web app",
-      tagline: "A simple to-do website that turns a busy day into a clear list.",
-      description: "A simple to-do list website built for everyday use. More about how it works — and what's inside — coming soon.",
-      note: "Full case study coming soon",
-      status: "Built",
-      art: "todo",
-      images: [],
-      link: "",
-      tags: ["Website", "Productivity"],
-      pos: { desktop: [-0.80, 3.85, -0.20], mobile: [-1.42, 4.35, -0.10] }
-    },
     {
       id: "work-collage",
       label: "Kaushalya Darshini",
@@ -117,17 +102,58 @@ window.PORTFOLIO = {
     {
       id: "work-hand-games",
       label: "Hand Games",
-      title: "Hand Games",
+      title: "Hand Cricket & Hand Games",
       eyebrow: "Browser game",
-      tagline: "Hand cricket, rock-paper-scissors and chopsticks — played with hand gestures.",
-      description: "A game that turns local street classics into screen versions played with hand gestures — hand cricket, rock-paper-scissors and chopsticks. More details coming soon.",
-      note: "Full case study coming soon",
-      status: "Built",
+      tagline: "Hand cricket, rock-paper-scissors and hand chopsticks — played with real hand gestures through your camera.",
+      description:
+        "A browser arcade that turns three street classics into screen games you control with your hand. Call the toss and play a full match of hand cricket against an adaptive AI, settle a first-to-five duel in rock-paper-scissors, or outlast the AI in hand chopsticks. Camera gestures are optional — you can also play with the keyboard or by tapping, on desktop or phone.",
+      note: "Live · camera gestures optional · no install needed",
+      status: "Live",
       art: "hands",
-      images: [],
-      link: "",
-      tags: ["Game", "Hand gestures"],
+      images: [
+        { src: "assets/img/projects/hand-games/cover.jpg", alt: "Hand Games landing page with cards for Hand Cricket, Rock Paper Scissors and Hand Chopsticks" },
+        { src: "assets/img/projects/hand-games/cricket.jpg", alt: "Hand Cricket start screen with the finger gesture rulebook" },
+        { src: "assets/img/projects/hand-games/rps.jpg", alt: "Rock Paper Scissors game screen with move buttons and a camera mode option" }
+      ],
+      link: "https://handwithcricket.vercel.app/frontend/landing.html",
+      tags: ["Browser game", "Hand gestures", "Camera play"],
       pos: { desktop: [4.05, 3.35, -0.10], mobile: [1.95, 3.15, -0.05] }
+    },
+    {
+      id: "work-todo",
+      label: "To-Do List",
+      title: "To-Do List",
+      eyebrow: "Web app",
+      tagline: "A simple to-do list website that turns a busy day into a clear plan.",
+      description:
+        "A minimalist, no-login to-do app that keeps everything in your browser. Add, edit, complete and drag tasks into order, filter by all, ongoing, completed or removed, and restore anything you delete from the recycle bin. Your list saves locally with localStorage, and you can export or import it as a JSON file whenever you want.",
+      note: "Live · no account needed · saves in your browser",
+      status: "Live",
+      art: "todo",
+      images: [
+        { src: "assets/img/projects/todo/cover.jpg", alt: "To-Do List app with an empty task list, usage tips and a pink sidebar" }
+      ],
+      link: "https://to-dolist1.vercel.app/",
+      tags: ["Website", "Productivity", "Local-first"],
+      pos: { desktop: [-0.80, 3.85, -0.20], mobile: [-1.42, 4.35, -0.10] }
+    },
+    {
+      id: "work-steganography",
+      label: "Image Steganography",
+      title: "Image Steganography",
+      eyebrow: "Web tool",
+      tagline: "Hide a secret message or file inside a PNG — optionally encrypted, entirely in your browser.",
+      description:
+        "A client-side steganography tool that embeds text or files into the pixels of PNG images. Choose a 1–3 bit LSB density, optionally encrypt the payload with AES-256 and a password, and split large payloads across multiple cover images. Nothing is uploaded — encoding and decoding both run entirely in your browser.",
+      note: "Live · private by design · nothing leaves your device",
+      status: "Live",
+      art: "stego",
+      images: [
+        { src: "assets/img/projects/steganography/cover.jpg", alt: "Image Steganography encoder with a PNG drop zone, payload field, LSB density slider and AES-256 option" }
+      ],
+      link: "https://imagetexthider.vercel.app/",
+      tags: ["Web tool", "Privacy", "AES-256"],
+      pos: { desktop: [3.15, 1.05, -0.05], mobile: [1.65, 1.30, -0.05] }
     }
   ],
 
