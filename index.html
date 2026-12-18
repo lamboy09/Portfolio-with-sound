@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sri Mokshith Sai — Step into my world</title>
+  <meta name="description" content="Sri Mokshith Sai is a student and web developer who turns everyday ideas into things you can click, play and use. Step into his world and explore the lights.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sri Mokshith Sai — Step into my world">
+  <meta property="og:description" content="A short story in my voice, then a constellation of things I've built.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Sri Mokshith Sai constellation: Work with To-Do List, Event Collage and Hand Games, plus You.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="is-loading">
+  <div class="atmosphere" aria-hidden="true">
+    <span class="haze haze-a"></span>
+    <span class="haze haze-b"></span>
+    <span class="haze haze-c"></span>
+  </div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <p class="waking" id="waking" role="status">Waking the lights…</p>
+
+  <!-- Labels are positioned over the 3D lights every frame. -->
+  <div class="labels" id="labels"></div>
+
+  <main id="main">
+    <h1 class="sr-only">Sri Mokshith Sai — student and web developer. Step into my world and explore my projects.</h1>
+
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <a class="wordmark" id="wordmark" href="./" aria-label="Sri Mokshith Sai — home">sri</a>
+        <button class="text-btn explore-btn" id="exploreBtn" type="button" aria-expanded="false" aria-controls="explore" hidden>Explore</button>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <span class="progress-dots" id="progressDots" aria-hidden="true"></span>
+        <span class="progress-text" id="progressText">0 of 3 explored</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="text-btn replay" id="replayBtn" type="button" hidden>Intro</button>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="true" hidden>
+          <svg class="ico-sound" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path class="spk" d="M4 9v6h4l5 4V5L8 9z"/>
+            <path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+            <path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="intro-caption" id="caption" role="status" aria-live="polite"></div>
+
+    <div class="skip-wrap" id="skipWrap" hidden>
+      <button class="text-btn skip" id="skipBtn" type="button">Skip intro</button>
+    </div>
+
+    <!-- The way in -->
+    <section class="gate" id="gate" hidden aria-labelledby="gateTitle">
+      <p class="gate-kicker" id="gateKicker"></p>
+      <h2 class="gate-title" id="gateTitle"></h2>
+      <p class="gate-lede" id="gateLede"></p>
+      <div class="gate-actions">
+        <button class="enter-btn" id="enterBtn" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path class="spk" d="M4 9v6h4l5 4V5L8 9z"/>
+            <path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+          </svg>
+          <span id="enterLabel">Step inside, sound on</span>
+        </button>
+        <button class="gate-skip" id="gateSkipBtn" type="button">
+          <span id="gateSkipLabel">Skip intro</span>
+          <span class="gate-skip-note" id="gateSkipNote">or skip the story</span>
+        </button>
+      </div>
+      <p class="gate-foot">Best with sound on · headphone friendly</p>
+    </section>
+
+    <!-- A small prompt once the map is home -->
+    <div class="dock" id="dock" hidden>
+      <p class="dock-line" id="dockLine">Click any light to step inside.</p>
+      <button class="pill pill-ghost" id="dockExplore" type="button">
+        Explore all lights <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="nogl-note" id="noglNote" hidden>
+      <p>3D graphics aren't available in this browser, so here's the list instead.</p>
+    </div>
+  </main>
+
+  <!-- Node details: right side on desktop, bottom sheet on phones -->
+  <aside class="panel" id="panel" aria-label="Details" tabindex="-1">
+    <div class="panel-grab" aria-hidden="true"></div>
+    <button class="icon-btn panel-close" id="panelClose" type="button" aria-label="Close details">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="panel-scroll" id="panelScroll">
+      <div class="detail" id="panelContent"></div>
+    </div>
+  </aside>
+
+  <!-- Explore: the same lights, in a simple readable list -->
+  <div class="explore" id="explore" aria-hidden="true" inert>
+    <div class="explore-backdrop" data-explore-close></div>
+    <nav class="explore-sheet" aria-labelledby="exploreTitle">
+      <header class="explore-head">
+        <h2 id="exploreTitle">Everything I've built</h2>
+        <p>In order. Pick a light to read it, then fly to it.</p>
+      </header>
+      <div class="thread" id="thread"></div>
+      <div class="explore-foot">
+        <a id="exploreMail" href="#">Email me</a>
+        <span aria-hidden="true">·</span>
+        <button class="link-btn" id="exploreReplay" type="button">Watch the intro</button>
+      </div>
+    </nav>
+    <section class="explore-detail" id="exploreDetail" aria-label="Selected light">
+      <div class="explore-detail-inner" id="exploreDetailInner"></div>
+    </section>
+  </div>
+
+  <!-- Image lightbox for project galleries -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lightbox-close" id="lightboxClose" type="button" aria-label="Close image">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="lightboxImg" alt="">
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Sri Mokshith Sai</h1>
+      <p>This is a living map of my work, drawn with JavaScript. Email me at
+        <a href="mailto:srimokshithsai2011@gmail.com">srimokshithsai2011@gmail.com</a>.</p>
+    </div>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
