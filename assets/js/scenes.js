@@ -790,6 +790,46 @@ export function projectArt(kind) {
       </g>
     </svg>`;
   }
+  if (kind === 'subs') {
+    return `<svg viewBox="0 0 420 250" role="img" aria-label="Subscription manager line illustration">
+      <g transform="translate(210 125)">
+        <rect x="-122" y="-88" width="244" height="176" rx="18" ${base} fill="rgba(255,255,255,.02)"/>
+        <circle cx="-101" cy="-66" r="5" fill="#6b8cff"/>
+        <rect x="-88" y="-71" width="64" height="9" rx="4.5" fill="#f4f4f5" fill-opacity=".62"/>
+        <rect x="66" y="-70" width="38" height="8" rx="4" ${accent} stroke-opacity=".7"/>
+        <line x1="-122" y1="-46" x2="122" y2="-46" stroke="#f4f4f5" stroke-opacity=".18" stroke-width="1.3"/>
+        <g ${accent} fill="rgba(107,140,255,.08)">
+          <rect x="-96" y="-26" width="52" height="30" rx="8"/>
+          <rect x="64" y="-6" width="46" height="30" rx="8" stroke-opacity=".5"/>
+        </g>
+        <g fill="#f4f4f5" fill-opacity=".7">
+          <circle cx="-84" cy="12" r="3.5"/><circle cx="-28" cy="12" r="3.5"/>
+          <circle cx="30" cy="-18" r="3.5"/>
+        </g>
+        <g fill="#f4f4f5" fill-opacity=".32">
+          <circle cx="30" cy="12" r="3.5"/><circle cx="-84" cy="-18" r="3.5"/><circle cx="-56" cy="-18" r="3.5"/><circle cx="-28" cy="-18" r="3.5"/><circle cx="0" cy="-18" r="3.5"/>
+        </g>
+        <g transform="translate(0 54)">
+          <rect x="-100" y="-20" width="64" height="36" rx="9" ${base} fill="rgba(255,255,255,.025)"/>
+          <rect x="-36" y="-20" width="64" height="36" rx="9" ${base} fill="rgba(255,255,255,.025)"/>
+          <rect x="28" y="-20" width="64" height="36" rx="9" ${accent} fill="rgba(107,140,255,.08)"/>
+          <rect x="-86" y="-7" width="30" height="6" rx="3" fill="#f4f4f5" fill-opacity=".5"/>
+          <rect x="-22" y="-7" width="30" height="6" rx="3" fill="#f4f4f5" fill-opacity=".5"/>
+          <rect x="42" y="-7" width="30" height="6" rx="3" fill="#f4f4f5" fill-opacity=".78"/>
+          <rect x="-86" y="4" width="20" height="4" rx="2" fill="#f4f4f5" fill-opacity=".26"/>
+          <rect x="-22" y="4" width="20" height="4" rx="2" fill="#f4f4f5" fill-opacity=".26"/>
+          <rect x="42" y="4" width="22" height="4" rx="2" fill="#6b8cff" fill-opacity=".85"/>
+        </g>
+        <g stroke="#f4f4f5" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+          <path d="M-140 -98v10M-145 -93h10"/>
+          <path d="M134 -92v8M130 -88h8"/>
+        </g>
+        <g fill="#c9d5ff" fill-opacity=".55">
+          <circle cx="-138" cy="86" r="1.6"/><circle cx="136" cy="78" r="1.4"/><circle cx="150" cy="96" r="1.1"/><circle cx="-120" cy="102" r="1.1"/>
+        </g>
+      </g>
+    </svg>`;
+  }
   if (kind === 'stego') {
     return `<svg viewBox="0 0 420 250" role="img" aria-label="Image steganography line illustration">
       <g transform="translate(210 125)">

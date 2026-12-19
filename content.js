@@ -52,14 +52,14 @@ window.PORTFOLIO = {
     work: {
       label: "Work",
       title: "Work",
-      words: "Four projects, so far. Each one starts with a spark.",
-      more: "A photo collage, a hand-gesture arcade, a to-do list and an image steganography tool. Different ideas, same curiosity. Open any light to step inside."
+      words: "Five projects, so far. Each one starts with a spark.",
+      more: "A photo collage, a hand-gesture arcade, a to-do list, an image steganography tool and a subscription manager. Different ideas, same curiosity. Open any light to step inside."
     },
     websites: {
       label: "Websites and Apps",
       title: "Websites and Apps",
       words: "Things you can click, play, and actually use.",
-      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All four projects here live on the web."
+      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All five projects here live on the web."
     }
   },
 
@@ -154,6 +154,26 @@ window.PORTFOLIO = {
       link: "https://imagetexthider.vercel.app/",
       tags: ["Web tool", "Privacy", "AES-256"],
       pos: { desktop: [3.15, 1.05, -0.05], mobile: [1.65, 1.30, -0.05] }
+    },
+    {
+      id: "work-subscription-manager",
+      label: "Subscription Manager",
+      title: "Subscription Manager",
+      eyebrow: "Web app",
+      tagline: "Every subscription, renewal and cost in one clear dashboard — with reminders before you're charged.",
+      description:
+        "A subscription tracker built with Next.js, React and SQLite. Add, edit and delete subscriptions, see upcoming renewals on a calendar, filter by tags, and compare weekly, monthly and yearly totals in your chosen currency. Detailed summaries break spending down by payment account, while cost-trend and composition charts show where the money goes. Optional NTFY or Gotify alerts warn you before a payment is due, and the whole app can run locally with Docker so your data stays in your own database.",
+      note: "Live app · Docker-ready · NTFY and Gotify alerts",
+      status: "Live",
+      art: "subs",
+      images: [
+        { src: "assets/img/projects/subscription-manager/cover.jpg", alt: "Subscription Manager dashboard with a December 2026 calendar showing subscription icons on their due dates" },
+        { src: "assets/img/projects/subscription-manager/list-summary.jpg", alt: "Subscription list with Netflix, Google One and Notion Plus, plus weekly, monthly and yearly cost summaries" },
+        { src: "assets/img/projects/subscription-manager/cost-trend.jpg", alt: "Detailed per-account summaries and a monthly total cost trend chart" }
+      ],
+      link: "https://trial-end.vercel.app/",
+      tags: ["Web app", "Subscription tracker", "Next.js + SQLite"],
+      pos: { desktop: [-2.60, 4.45, -0.10], mobile: [-1.80, 5.35, -0.05] }
     }
   ],
 

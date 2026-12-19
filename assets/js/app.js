@@ -136,7 +136,7 @@ function hydrate() {
    Node model and details
    -------------------------------------------------------------------------- */
 
-const WIRE_BY_ART = { todo: 'tetra', collage: 'octa', hands: 'icosa', stego: 'dodeca' };
+const WIRE_BY_ART = { todo: 'tetra', collage: 'octa', hands: 'icosa', stego: 'dodeca', subs: 'box' };
 
 function buildModel() {
   const owner = CFG.owner;
@@ -186,7 +186,7 @@ function buildModel() {
     ...CFG.projects.map((p, i) => ({
       a: 'work',
       b: p.id,
-      bend: [0.055, -0.075, 0.085, -0.06][i % 4]
+      bend: [0.055, -0.075, 0.085, -0.06, -0.05][i % 5]
     }))
   ];
 
@@ -250,7 +250,7 @@ function nodeInfo(id) {
       tags: [],
       images: [],
       art: null,
-      more: "I'm a student and web developer. Every light in this constellation is something I've built: a photo collage, a hand-gesture arcade, a to-do list and an image steganography tool. Four projects, four sparks — and this is only the beginning.",
+      more: "I'm a student and web developer. Every light in this constellation is something I've built: a photo collage, a hand-gesture arcade, a to-do list, an image steganography tool and a subscription manager. Five projects, five sparks — and this is only the beginning.",
       actions: [
         { label: 'See my work', goto: 'work', solid: true },
         { label: 'Email me', href: mailto(), line: true }
