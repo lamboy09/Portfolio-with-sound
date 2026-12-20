@@ -121,7 +121,7 @@
       </header>
       <div class="thread" id="thread"></div>
       <div class="explore-foot">
-        <a id="exploreMail" href="#">Email me</a>
+        <button class="link-btn" id="exploreMail" type="button">Email me</button>
         <span aria-hidden="true">·</span>
         <button class="link-btn" id="exploreReplay" type="button">Watch the intro</button>
       </div>
@@ -129,6 +129,30 @@
     <section class="explore-detail" id="exploreDetail" aria-label="Selected light">
       <div class="explore-detail-inner" id="exploreDetailInner"></div>
     </section>
+  </div>
+
+  <!-- Contact options: avoids the OS "pick an app" dialog for mailto links -->
+  <div class="contact-modal" id="contactModal" hidden>
+    <div class="contact-backdrop" data-contact-close></div>
+    <div class="contact-card" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-describedby="contactDesc">
+      <button class="icon-btn contact-close" id="contactClose" type="button" aria-label="Close contact options" data-contact-close>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="contact-eyebrow">Contact</p>
+      <h2 class="contact-title" id="contactTitle">Let's talk.</h2>
+      <p class="contact-desc" id="contactDesc">No app picker needed. Open a new email to me in Gmail, or copy my address and write from whatever inbox you already use.</p>
+      <div class="contact-address">
+        <span class="contact-label">Email address</span>
+        <strong class="contact-email" id="contactEmail">srimokshithsai2011@gmail.com</strong>
+      </div>
+      <p class="contact-subject" id="contactSubject" hidden></p>
+      <div class="contact-actions">
+        <a class="pill pill-solid" id="contactGmail" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Continue in Gmail <span aria-hidden="true">↗</span></a>
+        <button class="pill pill-line" id="contactCopy" type="button">Copy address</button>
+      </div>
+      <p class="contact-hint">Gmail opens in a new tab with the message ready to write. Prefer Outlook or Apple Mail? Copy the address first.</p>
+      <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+    </div>
   </div>
 
   <!-- Image lightbox for project galleries -->
@@ -145,7 +169,7 @@
     <div class="noscript">
       <h1>Sri Mokshith Sai</h1>
       <p>This is a living map of my work, drawn with JavaScript. Email me at
-        <a href="mailto:srimokshithsai2011@gmail.com">srimokshithsai2011@gmail.com</a>.</p>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=srimokshithsai2011@gmail.com">srimokshithsai2011@gmail.com</a>.</p>
     </div>
   </noscript>
 

@@ -53,7 +53,7 @@ npx vercel --prod
 
 Open `content.js` in the root. Everything visible is there:
 
-- `owner` — name, wordmark (top-left), role, discipline, email, bio.
+- `owner` — name, wordmark (top-left), role, discipline, email, bio. The email powers the contact dialog, which offers Gmail compose and copy-address instead of an OS `mailto:` app picker.
 - `gate` — kicker, headline, lede, button label and skip text.
 - `intro` — audio paths, volumes, captions and their start/end times.
 - `hubs` — the Work and Websites and Apps panels.

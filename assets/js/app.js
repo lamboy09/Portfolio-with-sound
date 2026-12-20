@@ -86,6 +86,13 @@ const refs = {
   exploreDetailInner: $('#exploreDetailInner'),
   exploreMail: $('#exploreMail'),
   exploreReplay: $('#exploreReplay'),
+  contactModal: $('#contactModal'),
+  contactClose: $('#contactClose'),
+  contactGmail: $('#contactGmail'),
+  contactCopy: $('#contactCopy'),
+  contactEmail: $('#contactEmail'),
+  contactSubject: $('#contactSubject'),
+  contactStatus: $('#contactStatus'),
   lightbox: $('#lightbox'),
   lightboxImg: $('#lightboxImg'),
   lightboxClose: $('#lightboxClose'),
@@ -100,9 +107,14 @@ const refs = {
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
-function mailto(subject) {
-  const base = `mailto:${CFG.owner.email}`;
-  return subject ? `${base}?subject=${encodeURIComponent(subject)}` : base;
+function gmailComposeUrl(subject) {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: CFG.owner.email });
+  if (subject) params.set('su', subject);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+function contactAction(label, subject = '', extra = {}) {
+  return { label, contact: true, subject, ...extra };
 }
 
 function hydrate() {
@@ -123,8 +135,8 @@ function hydrate() {
   refs.gateSkipLabel.textContent = gate.skip;
   refs.gateSkipNote.textContent = gate.skipNote;
   refs.dockLine.textContent = 'Click any light to step inside.';
-  refs.exploreMail.href = mailto();
   refs.exploreMail.textContent = owner.email;
+  refs.contactEmail.textContent = owner.email;
   refs.dock.className = 'dock';
 
   // if the welcome copy in the HTML differs from content.js, keep content.js as source of truth
@@ -229,12 +241,12 @@ function projectNodeInfo(project, index) {
 
 function buildProjectActions(project) {
   const actions = [];
-  const mail = mailto(`Let's talk about ${project.title}`);
+  const subject = `Let's talk about ${project.title}`;
   if (project.link) {
     actions.push({ label: 'Open project', href: project.link, solid: true, external: true });
-    actions.push({ label: 'Talk to me', href: mail, line: true });
+    actions.push(contactAction('Talk to me', subject, { line: true }));
   } else {
-    actions.push({ label: 'Talk to me', href: mail, solid: true });
+    actions.push(contactAction('Talk to me', subject, { solid: true }));
   }
   return actions;
 }
@@ -253,7 +265,7 @@ function nodeInfo(id) {
       more: "I'm a student and web developer. Every light in this constellation is something I've built: a photo collage, a hand-gesture arcade, a to-do list, an image steganography tool, a subscription manager and an air-drawing canvas. Six projects, six sparks — and this is only the beginning.",
       actions: [
         { label: 'See my work', goto: 'work', solid: true },
-        { label: 'Email me', href: mailto(), line: true }
+        contactAction('Email me', '', { line: true })
       ]
     };
   }
@@ -270,7 +282,7 @@ function nodeInfo(id) {
       more: CFG.hubs.work.more,
       listLabel: 'Lights in here',
       list: PROJECTS.map((p, i) => ({ id: p.id, label: p.label, index: i })),
-      actions: [{ label: 'Email me', href: mailto(), line: true }]
+      actions: [contactAction('Email me', '', { line: true })]
     };
   }
   if (id === 'websites') {
@@ -286,7 +298,7 @@ function nodeInfo(id) {
       more: CFG.hubs.websites.more,
       listLabel: 'Built for the web',
       list: PROJECTS.map((p, i) => ({ id: p.id, label: p.label, index: i })),
-      actions: [{ label: 'Email me', href: mailto(), line: true }]
+      actions: [contactAction('Email me', '', { line: true })]
     };
   }
   if (id === 'you') {
@@ -301,7 +313,7 @@ function nodeInfo(id) {
       art: null,
       more: CFG.you.more,
       actions: [
-        { label: CFG.you.cta || "Let's talk", href: mailto("Let's build something together"), solid: true },
+        contactAction(CFG.you.cta || "Let's talk", "Let's build something together", { solid: true }),
         { label: 'Back to work', goto: 'work', line: true }
       ]
     };
@@ -319,6 +331,9 @@ function renderActions(actions) {
       if (a.href) {
         const ext = a.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `<a class="${cls}" href="${esc(a.href)}"${ext}>${esc(a.label)}${a.external ? ' <span aria-hidden="true">↗</span>' : ''}</a>`;
+      }
+      if (a.contact) {
+        return `<button class="${cls}" type="button" data-contact data-contact-subject="${esc(a.subject || '')}">${esc(a.label)}</button>`;
       }
       if (a.goto) return `<button class="${cls}" type="button" data-goto="${esc(a.goto)}">${esc(a.label)}</button>`;
       if (a.close) return `<button class="${cls}" type="button" data-close-panel>${esc(a.label)}</button>`;
@@ -381,7 +396,7 @@ function renderDetail(id, mode = 'panel') {
       actions += `<a class="pill pill-line" href="${esc(info.link)}" target="_blank" rel="noopener noreferrer">Open project <span aria-hidden="true">↗</span></a>`;
     }
     if (info.kind === 'core' || info.kind === 'you') {
-      actions += `<a class="pill pill-line" href="${esc(mailto())}">Email me</a>`;
+      actions += `<button class="pill pill-line" type="button" data-contact>Email me</button>`;
     }
     html += `<div class="detail-actions">${actions}</div>`;
   } else {
@@ -1079,10 +1094,86 @@ function stepLightbox(dir) {
 }
 
 /* --------------------------------------------------------------------------
+   Contact dialog
+   -------------------------------------------------------------------------- */
+
+let contactReturnFocus = null;
+let contactCopyTimer = 0;
+
+function openContact({ subject = '' } = {}) {
+  contactReturnFocus = document.activeElement && document.activeElement.focus ? document.activeElement : null;
+  window.clearTimeout(contactCopyTimer);
+  refs.contactGmail.href = gmailComposeUrl(subject);
+  refs.contactCopy.textContent = 'Copy address';
+  refs.contactStatus.textContent = '';
+  if (subject) {
+    refs.contactSubject.textContent = `Subject: ${subject}`;
+    refs.contactSubject.hidden = false;
+  } else {
+    refs.contactSubject.textContent = '';
+    refs.contactSubject.hidden = true;
+  }
+  refs.contactModal.hidden = false;
+  refs.contactGmail.focus({ preventScroll: true });
+}
+
+function closeContact() {
+  if (refs.contactModal.hidden) return;
+  window.clearTimeout(contactCopyTimer);
+  refs.contactModal.hidden = true;
+  refs.contactStatus.textContent = '';
+  if (contactReturnFocus) contactReturnFocus.focus({ preventScroll: true });
+  contactReturnFocus = null;
+}
+
+async function copyContactEmail() {
+  const email = CFG.owner.email;
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    }
+  } catch {
+    copied = false;
+  }
+  if (!copied) {
+    const field = document.createElement('textarea');
+    field.value = email;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    field.remove();
+  }
+  refs.contactStatus.textContent = copied
+    ? 'Email address copied.'
+    : `Couldn't copy automatically — select ${email} above and copy it.`;
+  if (copied) {
+    refs.contactCopy.textContent = 'Copied ✓';
+    contactCopyTimer = window.setTimeout(() => {
+      if (!refs.contactModal.hidden) refs.contactCopy.textContent = 'Copy address';
+    }, 1800);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Event wiring
    -------------------------------------------------------------------------- */
 
 function onPanelClick(e) {
+  const contact = e.target.closest('[data-contact]');
+  if (contact) {
+    openContact({ subject: contact.dataset.contactSubject || '' });
+    return;
+  }
   const goto = e.target.closest('[data-goto]');
   if (goto) {
     openNode(goto.dataset.goto, { source: 'panel' });
@@ -1097,6 +1188,11 @@ function onPanelClick(e) {
 }
 
 function onExploreDetailClick(e) {
+  const contact = e.target.closest('[data-contact]');
+  if (contact) {
+    openContact({ subject: contact.dataset.contactSubject || '' });
+    return;
+  }
   const preview = e.target.closest('[data-preview]');
   if (preview) {
     previewExplore(preview.dataset.preview);
@@ -1166,6 +1262,10 @@ function bindUI() {
     closeExplore({ flyTo: null });
     replayIntro();
   });
+  refs.exploreMail.addEventListener('click', () => openContact());
+
+  refs.contactCopy.addEventListener('click', copyContactEmail);
+  $$('[data-contact-close]').forEach((el) => el.addEventListener('click', closeContact));
 
   refs.lightboxClose.addEventListener('click', closeLightbox);
   refs.lightbox.addEventListener('click', (e) => {
@@ -1173,6 +1273,13 @@ function bindUI() {
   });
 
   window.addEventListener('keydown', (e) => {
+    if (!refs.contactModal.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeContact();
+      }
+      return;
+    }
     if (!refs.lightbox.hidden) {
       if (e.key === 'Escape') {
         e.preventDefault();
