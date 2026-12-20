@@ -8,7 +8,7 @@ Built from scratch as a static site — **no AI assistant, no chat, no backend, 
 
 - **Gate** — galaxy particle scene with “Step inside, sound on” and “Skip intro”.
 - **Intro film (~28s)** — your recorded voice + captions + low-fi ambient music. The particles morph from a galaxy into your portrait, into three project sparks, then a to-do list, a photo collage and a hand-games hand.
-- **Constellation** — Sri Mokshith Sai, Work, Kaushalya Darshini, Hand Games, To-Do List, Image Steganography, Subscription Manager, Websites and Apps and You (the blue star).
+- **Constellation** — Sri Mokshith Sai, Work, Kaushalya Darshini, Hand Games, To-Do List, Image Steganography, Subscription Manager, Air Canvas, Websites and Apps and You (the blue star).
 - **Project panels** — click any light or label: the camera flies to that star and opens its panel (bottom sheet on phones).
 - **Explore** — a simplified index of every light.
 - **Polish** — progress dots, Replay intro, sound toggle, drag to turn the map, wheel zoom, keyboard/Escape, reduced-motion support and a no-WebGL fallback.
@@ -66,7 +66,7 @@ Open `content.js` in the root. Everything visible is there:
   - `status` — currently “Built”.
   - `note` — the small line above the button (currently “Full case study coming soon”).
   - `tags` — chips in the panel.
-  - `art` — fallback line-art: `todo`, `collage`, `hands`, `stego` or `subs`.
+  - `art` — fallback line-art: `todo`, `collage`, `hands`, `stego`, `subs` or `air`.
   - `images` — real screenshots/photos; the line-art is replaced automatically when this is non-empty:
     ```js
     images: [
@@ -79,7 +79,7 @@ Open `content.js` in the root. Everything visible is there:
   - `pos` — where the light sits in the constellation (desktop and mobile x, y, z). Keep values small: the desktop map spans roughly x −7.5 to 5, y −2.6 to 4.5.
 - `positions` — placement of the fixed lights (Sri, Work, Websites and Apps, You).
 
-All five projects are live and include real screenshots in `assets/img/projects/`, descriptions, tags and links. Each project panel has an “Open project ↗” button, and the Explore overlay includes the same direct link.
+All six projects are live and include real screenshots in `assets/img/projects/`, descriptions, tags and links. Each project panel has an “Open project ↗” button, and the Explore overlay includes the same direct link.
 
 ### 2. Replace the intro voice — `assets/audio/voice.wav`
 
@@ -145,7 +145,7 @@ assets/
   audio/lofi-ambient.mp3 generated ambient loop
   img/portrait.png       cut-out used for the particle portrait
   img/portrait-poster.jpg
-  img/projects/           screenshots for Kaushalya Darshini, Hand Games, To-Do List, Image Steganography and Subscription Manager
+  img/projects/           screenshots for Kaushalya Darshini, Hand Games, To-Do List, Image Steganography, Subscription Manager and Air Canvas
   img/og.jpg             social share image
   img/favicon.svg
 ```

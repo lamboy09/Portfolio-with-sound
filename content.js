@@ -52,14 +52,14 @@ window.PORTFOLIO = {
     work: {
       label: "Work",
       title: "Work",
-      words: "Five projects, so far. Each one starts with a spark.",
-      more: "A photo collage, a hand-gesture arcade, a to-do list, an image steganography tool and a subscription manager. Different ideas, same curiosity. Open any light to step inside."
+      words: "Six projects, so far. Each one starts with a spark.",
+      more: "A photo collage, a hand-gesture arcade, a to-do list, an image steganography tool, a subscription manager and an air-drawing canvas. Different ideas, same curiosity. Open any light to step inside."
     },
     websites: {
       label: "Websites and Apps",
       title: "Websites and Apps",
       words: "Things you can click, play, and actually use.",
-      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All five projects here live on the web."
+      more: "I build websites, web apps and little browser games — from the first idea to something people can use. All six projects here live on the web."
     }
   },
 
@@ -174,6 +174,26 @@ window.PORTFOLIO = {
       link: "https://trial-end.vercel.app/",
       tags: ["Web app", "Subscription tracker", "Next.js + SQLite"],
       pos: { desktop: [-2.60, 4.45, -0.10], mobile: [-1.80, 5.35, -0.05] }
+    },
+    {
+      id: "work-air-canvas",
+      label: "Air Canvas",
+      title: "Air Canvas",
+      eyebrow: "Web app",
+      tagline: "Turn your webcam into a touchless drawing tablet — sketch neon strokes in the air with your hand.",
+      description:
+        "A browser drawing canvas powered by MediaPipe Hands that tracks one hand in real time through your webcam. Point with your index finger to draw smooth neon strokes, pinch to erase, hold an open palm to clear, and hover with two fingers to pick a colour. Five brush colours, pinch-to-resize, undo and redo, PNG export and a camera/whiteboard toggle all sit around the canvas, plus a built-in alphabet scanner that guesses a letter from the shape of your drawing. No webcam? Draw directly with a mouse or touch and use keyboard shortcuts for everything.",
+      note: "Live · camera optional · mouse and touch fallback",
+      status: "Live",
+      art: "air",
+      images: [
+        { src: "assets/img/projects/air-canvas/cover.jpg", alt: "Air Canvas dark dashboard in whiteboard mode with neon purple, cyan, green, white and red doodles drawn on the canvas" },
+        { src: "assets/img/projects/air-canvas/alphabet-scan.jpg", alt: "Air Canvas alphabet scanner showing a neon cyan letter A with the recognized letter card and confidence reading 80.7 percent" },
+        { src: "assets/img/projects/air-canvas/gesture-guide.jpg", alt: "How to use Air Canvas help dialog listing quick-start steps, hand gestures and keyboard shortcuts" }
+      ],
+      link: "https://air-canvas-weld.vercel.app/web/",
+      tags: ["Web app", "Air drawing", "MediaPipe Hands"],
+      pos: { desktop: [-4.95, 4.62, -0.10], mobile: [1.15, 4.10, -0.05] }
     }
   ],
 

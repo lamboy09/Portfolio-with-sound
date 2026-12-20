@@ -830,6 +830,40 @@ export function projectArt(kind) {
       </g>
     </svg>`;
   }
+  if (kind === 'air') {
+    return `<svg viewBox="0 0 420 250" role="img" aria-label="Air Canvas line illustration">
+      <g transform="translate(210 125)">
+        <rect x="-128" y="-86" width="256" height="172" rx="20" ${base} fill="rgba(255,255,255,.02)"/>
+        <g fill="#f4f4f5" fill-opacity=".28">
+          <circle cx="-100" cy="-64" r="4"/><circle cx="-84" cy="-64" r="4"/><circle cx="-68" cy="-64" r="4"/>
+        </g>
+        <rect x="80" y="-71" width="34" height="12" rx="6" ${accent} stroke-opacity=".75"/>
+        <path d="M-98 36c22 -52 46 -68 72 -34s42 46 72 8 38 -58 68 -32" fill="none" stroke="#6b8cff" stroke-opacity=".24" stroke-width="18" stroke-linecap="round"/>
+        <path d="M-98 36c22 -52 46 -68 72 -34s42 46 72 8 38 -58 68 -32" ${accent} stroke-width="4"/>
+        <path d="M-94 -22c18 -20 38 -26 56 -8" ${base} stroke-opacity=".55" stroke-width="3"/>
+        <g transform="translate(88 -22)">
+          <circle r="22" ${base} stroke-opacity=".4" stroke-dasharray="3 7"/>
+          <circle r="6" fill="#6b8cff"/>
+          <path d="M0 -34v8M0 26v8M-34 0h8M26 0h8" ${base} stroke-opacity=".45" stroke-width="1.4"/>
+        </g>
+        <g fill="#f4f4f5" fill-opacity=".7">
+          <circle cx="-106" cy="58" r="5" fill="#00f0ff"/>
+          <circle cx="-90" cy="58" r="5" fill="#ff55d2"/>
+          <circle cx="-74" cy="58" r="5" fill="#7dff5a"/>
+          <circle cx="-58" cy="58" r="5" fill="#f5f5ff"/>
+        </g>
+        <line x1="36" y1="58" x2="104" y2="58" ${base} stroke-opacity=".2" stroke-width="4"/>
+        <line x1="36" y1="58" x2="76" y2="58" ${accent} stroke-width="4"/>
+        <g stroke="#f4f4f5" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+          <path d="M-146 -96v10M-151 -91h10"/>
+          <path d="M136 -100v8M132 -96h8"/>
+        </g>
+        <g fill="#c9d5ff" fill-opacity=".55">
+          <circle cx="-142" cy="82" r="1.6"/><circle cx="136" cy="84" r="1.4"/><circle cx="152" cy="70" r="1.1"/><circle cx="-124" cy="98" r="1"/>
+        </g>
+      </g>
+    </svg>`;
+  }
   if (kind === 'stego') {
     return `<svg viewBox="0 0 420 250" role="img" aria-label="Image steganography line illustration">
       <g transform="translate(210 125)">

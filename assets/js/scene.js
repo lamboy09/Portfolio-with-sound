@@ -870,6 +870,8 @@ export class Universe {
         return new THREE.DodecahedronGeometry(1, 0);
       case 'box':
         return new THREE.BoxGeometry(1.15, 1.15, 1.15);
+      case 'torus':
+        return new THREE.TorusGeometry(0.78, 0.3, 4, 8);
       default:
         return null;
     }
